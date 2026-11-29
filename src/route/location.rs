@@ -5,6 +5,17 @@ use crate::AppState;
 use axum::extract::{Path, State};
 use axum::Json;
 
+pub async fn location_all(
+    State(state): State<AppState>,
+    session: UserSession,
+) -> Result<Json<Vec<Location>>> {
+    let conn = &mut state.db.get_conn()?;
+    crate::permission::require_right(session.right.right_location_read)?;
+
+    let locations = crate::db::location::location_list(conn)?;
+    Ok(Json(locations))
+}
+
 pub async fn location_list(State(state): State<AppState>) -> Result<Json<Vec<Location>>> {
     let conn = &mut state.db.get_conn()?;
     let locations = crate::db::location::location_list(conn)?;

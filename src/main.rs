@@ -199,6 +199,7 @@ async fn main() {
             "/organisation/{organisation_id}/affiliation/user/{user_id}/delete",
             delete(route::organisation::affiliation_delete),
         )
+        .route("/location/all", get(route::location::location_all))
         .route("/location/list", get(route::location::location_list))
         .route("/location/create", post(route::location::location_create))
         .route("/location/{location_id}/edit", post(route::location::location_edit))
@@ -216,6 +217,7 @@ async fn main() {
             "/discipline/{discipline_id}/delete",
             delete(route::discipline::discipline_delete),
         )
+        .route("/skill/all", get(route::skill::skill_all))
         .route("/skill/list", get(route::skill::skill_list))
         .route("/skill/create", post(route::skill::skill_create))
         .route("/skill/{skill_id}/edit", post(route::skill::skill_edit))

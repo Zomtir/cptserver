@@ -6,8 +6,17 @@ use crate::error::Result;
 use crate::session::UserSession;
 use crate::AppState;
 
+pub async fn skill_all(State(state): State<AppState>, session: UserSession) -> Result<Json<Vec<Skill>>> {
+    let conn = &mut state.db.get_conn()?;
+    crate::permission::require_right(session.right.right_competence_read)?;
+
+    let skills = crate::db::skill::skill_list(conn)?;
+    Ok(Json(skills))
+}
+
 pub async fn skill_list(State(state): State<AppState>) -> Result<Json<Vec<Skill>>> {
     let conn = &mut state.db.get_conn()?;
+
     let skills = crate::db::skill::skill_list(conn)?;
     Ok(Json(skills))
 }
