@@ -332,15 +332,15 @@ async fn main() {
             get(route::course::moderator::course_moderator_list),
         )
         .route(
-            "/course/{course_id}/moderator/id/{user_id}/add",
+            "/course/{course_id}/moderator/{user_id}/add",
             post(route::course::moderator::course_moderator_add),
         )
         .route(
-            "/course/{course_id}/moderator/id/{user_id}/remove",
+            "/course/{course_id}/moderator/{user_id}/remove",
             delete(route::course::moderator::course_moderator_remove),
         )
         .route(
-            "/course/{course_id}/moderator/id/{user_id}/true",
+            "/course/{course_id}/moderator/{user_id}/true",
             get(route::course::moderator::course_moderator_true),
         )
         .route(
