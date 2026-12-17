@@ -36,7 +36,14 @@ pub async fn course_all(
     Ok(Json(courses))
 }
 
-pub async fn course_list(State(state): State<AppState>) -> Result<Json<Vec<Course>>> {
+pub async fn course_list(State(state): State<AppState>, _session: UserSession) -> Result<Json<Vec<Course>>> {
+    let conn = &mut state.db.get_conn()?;
+
+    let courses = crate::db::course::course_list(conn, None, Some(true), None)?;
+    Ok(Json(courses))
+}
+
+pub async fn course_public(State(state): State<AppState>) -> Result<Json<Vec<Course>>> {
     let conn = &mut state.db.get_conn()?;
 
     let courses = crate::db::course::course_list(conn, None, Some(true), Some(true))?;

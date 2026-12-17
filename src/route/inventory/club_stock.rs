@@ -12,11 +12,6 @@ pub struct StockListQuery {
     pub item_id: Option<u32>,
 }
 
-#[derive(Deserialize)]
-pub struct StockLoanQuery {
-    pub user_id: u64,
-}
-
 pub async fn stock_list(
     State(state): State<AppState>,
     session: UserSession,
@@ -105,7 +100,12 @@ pub async fn stock_delete(
     Ok(())
 }
 
-pub async fn item_loan(
+#[derive(Deserialize)]
+pub struct StockLoanQuery {
+    pub user_id: u64,
+}
+
+pub async fn stock_loan(
     State(state): State<AppState>,
     session: UserSession,
     Path(stock_id): Path<u64>,
@@ -134,7 +134,7 @@ pub async fn item_loan(
     Ok(())
 }
 
-pub async fn item_return(
+pub async fn stock_return(
     State(state): State<AppState>,
     session: UserSession,
     Path(possession_id): Path<u64>,
@@ -175,7 +175,7 @@ pub async fn item_return(
     Ok(())
 }
 
-pub async fn item_handout(
+pub async fn stock_handout(
     State(state): State<AppState>,
     session: UserSession,
     Path(possession_id): Path<u64>,

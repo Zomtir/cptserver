@@ -2,7 +2,7 @@
 
 use axum::http::header::{self, HeaderName};
 use axum::http::Method;
-use axum::routing::{delete, get, post};
+use axum::routing::{delete, get, head, post};
 use axum::Router;
 use tower_http::cors::{Any, CorsLayer};
 
@@ -323,6 +323,7 @@ async fn main() {
         )
         .route("/course/all", get(route::course::course_all))
         .route("/course/list", get(route::course::course_list))
+        .route("/course/public", get(route::course::course_public))
         .route("/course/create", post(route::course::course_create))
         .route("/course/{course_id}/edit", post(route::course::course_edit))
         .route("/course/{course_id}/delete", delete(route::course::course_delete))
@@ -395,6 +396,11 @@ async fn main() {
         .route("/event/draft", post(route::event::event_draft))
         .route("/event/{event_id}/edit", post(route::event::event_edit))
         .route("/event/{event_id}/delete", delete(route::event::event_delete))
+        .route("/event/{event_id}/acceptance/submit", head(route::event::event_submit))
+        .route(
+            "/event/{event_id}/acceptance/withdraw",
+            head(route::event::event_withdraw),
+        )
         .route(
             "/event/{event_id}/acceptance/edit",
             post(route::event::event_acceptance_edit),
@@ -477,8 +483,6 @@ async fn main() {
             "/event/{event_id}/attendance/presence/true",
             get(route::event::attendance::presence_true),
         )
-        .route("/event/{event_id}/submit", post(route::event::event_submit))
-        .route("/event/{event_id}/withdraw", post(route::event::event_withdraw))
         .route("/event/{event_id}/owner/list", get(route::event::owner::owner_list))
         .route("/event/{event_id}/owner/true", get(route::event::owner::owner_true))
         .route(

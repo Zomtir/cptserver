@@ -5,7 +5,7 @@ use crate::AppState;
 use axum::extract::{Path, State};
 use axum::Json;
 
-pub async fn user_login(State(state): State<AppState>, Json(credit): Json<Credential>) -> Result<Json<(u64,String)>> {
+pub async fn user_login(State(state): State<AppState>, Json(credit): Json<Credential>) -> Result<Json<(u64, String)>> {
     let conn = &mut state.db.get_conn()?;
 
     let user_key: &str = match &credit.login {
@@ -52,10 +52,7 @@ pub async fn user_login(State(state): State<AppState>, Json(credit): Json<Creden
     Ok(Json((user_id, session_token)))
 }
 
-pub async fn user_session_right(
-    State(_state): State<AppState>,
-    session: UserSession,
-) -> Result<Json<Right>> {
+pub async fn user_session_right(State(_state): State<AppState>, session: UserSession) -> Result<Json<Right>> {
     Ok(Json(session.right))
 }
 
@@ -108,7 +105,10 @@ pub async fn event_login(State(state): State<AppState>, Json(credit): Json<Crede
     Ok(Json((event_id, session_token)))
 }
 
-pub async fn course_login(State(state): State<AppState>, Path(course_key): Path<String>) -> Result<Json<(u64, String)>> {
+pub async fn course_login(
+    State(state): State<AppState>,
+    Path(course_key): Path<String>,
+) -> Result<Json<(u64, String)>> {
     let conn = &mut state.db.get_conn()?;
     let begin = (chrono::Utc::now() - crate::config::EVENT_LOGIN_BUFFER()).naive_utc();
     let end = (chrono::Utc::now() + crate::config::EVENT_LOGIN_BUFFER()).naive_utc();
@@ -125,7 +125,10 @@ pub async fn course_login(State(state): State<AppState>, Path(course_key): Path<
     event_login(State(state), Json(credentials)).await
 }
 
-pub async fn location_login(State(state): State<AppState>, Path(location_key): Path<String>) -> Result<Json<(u64, String)>> {
+pub async fn location_login(
+    State(state): State<AppState>,
+    Path(location_key): Path<String>,
+) -> Result<Json<(u64, String)>> {
     let conn = &mut state.db.get_conn()?;
     let begin = (chrono::Utc::now() - crate::config::EVENT_LOGIN_BUFFER()).naive_utc();
     let end = (chrono::Utc::now() + crate::config::EVENT_LOGIN_BUFFER()).naive_utc();
