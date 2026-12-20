@@ -66,8 +66,8 @@ pub fn user_detailed(conn: &mut PooledConn, user_id: u64) -> Result<User> {
         "SELECT
             users.user_id,
             user_key,
-            enabled,
-            active,
+            users.enabled AS user_enabled,
+            users.active AS user_active,
             cr.credential_id AS credential_id,
             cr.enabled AS credential_enabled,
             cr.salt AS credential_salt,
@@ -122,8 +122,8 @@ pub fn user_detailed(conn: &mut PooledConn, user_id: u64) -> Result<User> {
     let user = User {
         id: row.take("user_id").unwrap(),
         key: row.take("user_key").unwrap(),
-        enabled: row.take("enabled").unwrap(),
-        active: row.take("active").unwrap(),
+        enabled: row.take("user_enabled").unwrap(),
+        active: row.take("user_active").unwrap(),
         credential: row
             .take::<Option<u32>, &str>("credential_id")
             .unwrap()
